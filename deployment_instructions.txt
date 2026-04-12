@@ -1,0 +1,15 @@
+To deploy without GitHub, you can use several methods:
+
+1. **Vercel / Netlify CLI:**
+   You can deploy directly from your local machine using their command-line tools.
+   - For Vercel: run `npm i -g vercel` and then simply run `vercel` inside the project folder.
+   - For Netlify: run `npm i -g netlify-cli` and then run `netlify deploy`.
+
+2. **FTP / SFTP or SCP:**
+   Run `npm run build` locally, which generates a `dist` folder. You can transfer the contents of this folder to any traditional web hosting provider (like HostGator, Bluehost, or a DigitalOcean droplet) using an FTP client like FileZilla or the `scp` command.
+
+3. **Docker:**
+   You can containerize the built static files using an Nginx Docker image and deploy that container to services like AWS ECS, Google Cloud Run, or your own VPS.
+
+4. **AWS S3 + CloudFront:**
+   You can build the app locally and upload the `dist` folder contents directly to an AWS S3 Bucket configured for static website hosting, then put CloudFront in front of it for CDN caching.
