@@ -106,7 +106,7 @@ Output Format: Return EXACTLY a JSON object with a 'prompts' array containing th
     if (textResponse) {
       textResponse = textResponse.replace(/```json/gi, '').replace(/```/g, '').trim();
     }
-    const parsed = JSON.parse(textResponse || "{}");
+    const parsed = JSON.parse(textResponse || "{}") as { prompts?: string[] };
     return parsed.prompts || ["ERR_PARSE_FAIL_DEFAULT_PROMPT_1", "ERR_PARSE_FAIL_DEFAULT_PROMPT_2"];
   } catch (e) {
     console.error("Failed to parse JSON prompts", e, textResponse);
@@ -334,7 +334,7 @@ export default function Automations() {
             </div>
             {/* Execute Button */}
             <button
-              onClick={startPipeline}
+              onClick={(e) => { e.preventDefault(); void startPipeline(); }}
               disabled={status === 'working' || !topic.trim()}
               className="px-6 py-4 md:py-0 bg-[#0E0E0E] hover:bg-[#3A8DFF] hover:text-[#000000] disabled:opacity-50 disabled:hover:bg-[#0E0E0E] disabled:hover:text-[#F5F5F5] font-mono text-xs font-bold uppercase tracking-widest transition-colors md:border-l border-t md:border-t-0 border-[#333333] rounded-none flex items-center justify-center"
             >

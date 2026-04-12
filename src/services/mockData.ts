@@ -49,8 +49,8 @@ export const mockAutomations: Automation[] = [
 ];
 
 export const dataService = {
-  getEvents: async () => mockEvents,
-  getGuests: async () => mockGuests,
-  getCredentials: async () => mockCredentials,
-  getAutomations: async () => mockAutomations,
+  getEvents: async () => { return await Promise.resolve(mockEvents); },
+  getGuests: async () => { return await Promise.resolve(mockGuests); },
+  getCredentials: async () => { return await Promise.resolve(mockCredentials); },
+  getAutomations: async () => { return await Promise.resolve(mockAutomations); },
 };
