@@ -1,11 +1,11 @@
-import { Routes, Route } from "react-router-dom"
-import Layout from "./app/Layout"
-import Dashboard from "./modules/Dashboard"
-import Events from "./modules/Events"
-import Guests from "./modules/Guests"
-import Credentials from "./modules/Credentials"
-import Automations from "./modules/Automations"
-import Settings from "./modules/Settings"
+import { Routes, Route } from "react-router-dom";
+import Layout from "./app/Layout";
+import Dashboard from "./modules/Dashboard";
+import Events from "./modules/Events";
+import Guests from "./modules/Guests";
+import Credentials from "./modules/Credentials";
+import Automations from "./modules/Automations";
+import Settings from "./modules/Settings";
 
 function App() {
   return (
@@ -19,7 +19,7 @@ function App() {
         <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;
