@@ -1,0 +1,11 @@
+🎯 **What:** The code health issue addressed
+Replaced all wildcard exports (`export *`) in `src/ui/index.ts` with explicit named exports for each component and its corresponding prop types.
+
+💡 **Why:** How this improves maintainability
+Using explicit named exports makes it clear exactly what components and types are exposed from the `ui` module. This resolves linter warnings related to "unused exports" that are often triggered by wildcard exports exposing internal utilities or unintended sub-components. It also improves static analysis, readability, and aids bundlers in tree-shaking, resulting in a cleaner and more predictable codebase.
+
+✅ **Verification:** How you confirmed the change is safe
+Ran `npm run build` and `npm run lint` to verify that the codebase compiles successfully without any typing errors and that ESLint reports no regressions. Confirmed that all exported names match the intended public API of each UI component file.
+
+✨ **Result:** The improvement achieved
+The `ui` module's barrel file (`index.ts`) is now explicit and free from wildcard exports, improving the structural code health of the library and satisfying the linter.
