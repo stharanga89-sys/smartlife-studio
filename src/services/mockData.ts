@@ -48,9 +48,3 @@ export const mockAutomations: Automation[] = [
   { id: '1', name: 'Send VIP Invites', trigger: 'Event Created', action: 'Email', status: 'active' },
 ];
 
-export const dataService = {
-  getEvents: async () => mockEvents,
-  getGuests: async () => mockGuests,
-  getCredentials: async () => mockCredentials,
-  getAutomations: async () => mockAutomations,
-};
