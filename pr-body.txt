@@ -1,0 +1,12 @@
+🎯 **What:** The testing gap for the Button UI component has been addressed. The component previously had no tests, but it has now been thoroughly tested using React Testing Library.
+
+📊 **Coverage:** The test suite for `Button` now covers the following scenarios:
+* Renders correctly with default props.
+* Applies all variants correctly (`primary`, `secondary`, `outline`, `ghost`).
+* Applies all sizes correctly (`sm`, `md`, `lg`).
+* Handles additional `className` props correctly.
+* Calls `onClick` handler when clicked.
+* Is disabled when the `disabled` prop is true (cannot be clicked, applies correct disabled classes).
+* Forwards the ref correctly.
+
+✨ **Result:** The improvement in test coverage allows confident refactoring and additions to the `Button` component, ensuring its functionality remains robust across different states and props. The `vitest` setup has also been improved to include `@testing-library/jest-dom` matchers globally.
