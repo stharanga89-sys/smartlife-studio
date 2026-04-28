@@ -1,4 +1,4 @@
-import { Panel, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Tag } from "../ui"
+import { Panel, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Badge } from "../ui"
 import { mockEvents } from "../services/mockData"
 
 export default function Events() {
@@ -23,9 +23,9 @@ export default function Events() {
               <TableCell className="font-medium">{event.name}</TableCell>
               <TableCell>{event.date}</TableCell>
               <TableCell>
-                <Tag variant={event.status === 'planning' ? 'outline' : 'default'}>
+                <Badge variant={event.status === 'planning' ? 'secondary-outline' : 'secondary'}>
                   {event.status}
-                </Tag>
+                </Badge>
               </TableCell>
               <TableCell className="text-right">
                 <Button variant="ghost" size="sm">Manage</Button>

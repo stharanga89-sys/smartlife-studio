@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "../lib/utils"
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "default" | "outline" | "blue" | "success" | "danger"
+  variant?: "default" | "outline" | "blue" | "success" | "danger" | "secondary" | "secondary-outline"
 }
 
 const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
@@ -18,6 +18,8 @@ const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
             "bg-signal-blue text-white": variant === "blue",
             "bg-green-600 text-white": variant === "success",
             "bg-red-600 text-white": variant === "danger",
+            "bg-carbon-gray text-white": variant === "secondary",
+            "border border-carbon-gray text-black": variant === "secondary-outline",
           },
           className
         )}
