@@ -1,4 +1,4 @@
-import { Panel, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Tag } from "../ui"
+import { Panel, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Badge } from "../ui"
 import { mockGuests } from "../services/mockData"
 
 export default function Guests() {
@@ -23,9 +23,9 @@ export default function Guests() {
               <TableCell className="font-medium">{guest.name}</TableCell>
               <TableCell>{guest.email}</TableCell>
               <TableCell>
-                <Tag variant={guest.status === 'confirmed' ? 'default' : 'outline'}>
+                <Badge variant={guest.status === 'confirmed' ? 'secondary' : 'secondary-outline'}>
                   {guest.status}
-                </Tag>
+                </Badge>
               </TableCell>
               <TableCell className="text-right">
                 <Button variant="ghost" size="sm">Edit</Button>
